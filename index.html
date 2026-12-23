@@ -6,6 +6,8 @@
     <title>MSBS Grot — Mobilny Prototyp WebAR</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        #lobbyScreen input, #lobbyScreen button, #lobbyScreen label { user-select: auto; -webkit-user-select: auto; } 
+        #lobbyScreen input[type="range"] { touch-action: pan-y; }.
         /* Reset i blokada niepożądanych gestów przeglądarki na ekranie dotykowym */
         * {
             box-sizing: border-box;
@@ -1727,7 +1729,7 @@
                     done: Boolean(data.done)
                 };
                 updateSituationalHud();
-            }            } else if (data.type === 'cmd_deploy' && Array.isArray(data.markers)) {
+            }             else if (data.type === 'cmd_deploy' && Array.isArray(data.markers)) {
                 state.entities = state.entities.filter(function (e) { return !e.isCommanderMarker; });
                 data.markers.forEach(function (m) {
                     const isDrone = m.kind === 'drone';
